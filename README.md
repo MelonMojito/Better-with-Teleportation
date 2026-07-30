@@ -1,39 +1,42 @@
-# Example Mod
+# Better with Teleportation
 
-Template for making Babric mods for BTA!
+Player teleport requests, personal homes, and server warps for [Better than Adventure](https://betterthanadventure.net/) servers.
 
-**Note: *DO NOT fork this repository unless you want to contribute!***
+## Commands
 
-## Prerequisites
-- JDK for Java 21 ([Eclipse Temurin](https://adoptium.net/temurin/releases/) recommended)
-- [Intellij IDEA](https://www.jetbrains.com/idea/download/) (Scroll down for the free community edition, if using linux **DO NOT** use the flatpak distribution)
-- Minecraft Development plugin (Optional, but highly recommended)
+### Teleport requests
 
-## Setup instructions
-   
+| Command | Description |
+| --- | --- |
+| `/tpa <player>` | Ask to teleport to a player. |
+| `/tpahere <player>` | Ask a player to teleport to you. |
+| `/tpaccept` | Accept the pending request. |
+| `/tpdeny` | Deny the pending request. |
 
-1. Click the `Use this template` button on this repo's page above (Will only appear if logged in). Choose `Create a new repository`, you will be redirected to a new page. Enter your repo's name and description, and hit `Create repository`.  
-   To get your project, open IntelliJ IDEA and click `Clone Repository` (`Get from VCS` on older versions). Select `Repository URL` and enter your repo's url
+Requests expire after 15 seconds, and cross-dimension teleports are handled automatically.
 
-2. After the project has finished importing, close it and open it again.  
-   If that does not work, open the right sidebar with `Gradle` on it, open `Tasks` > `fabric` and run `ideaSyncTask`.
+### Homes (per player)
 
-3. Create a new run configuration by going in `Run > Edit Configurations`.  
-   Then click on the plus icon and select Gradle. In the `Tasks and Arguments` field enter `build`.  
-   Running it will build your finished jar files and put them in `build/libs/`.
+| Command | Description |
+| --- | --- |
+| `/home tp <home>` | Teleport to one of your homes. |
+| `/home create <name>` | Save your current position as a home. |
+| `/home rename <home> <name>` | Rename a home. |
+| `/home delete <home>` | Delete a home. |
+| `/home list` | List your homes with dimension and coordinates. |
 
-4. Lastly, open `File` > `Settings` and head to `Build, Execution, Development` > `Build Tools` > `Gradle`.  
-   Make sure `Build and run using` and `Run tests using` is set to `Gradle`.
+### Warps (server-wide)
 
-5. Done! Now, all that's left is to change every mention of `examplemod` and `turniplabs` to your own mod id and mod group, respectively. Happy modding!
+| Command | Description |
+| --- | --- |
+| `/warp tp <warp>` | Teleport to a warp. |
+| `/warp create <name>` | (Admin) Save your current position as a warp. |
+| `/warp rename <warp> <name>` | (Admin) Rename a warp. |
+| `/warp delete <warp>` | (Admin) Delete a warp. |
+| `/warp list` | List all warps with dimension and coordinates. |
 
-## Tips
+## Notes
 
-1. If you haven't already you should join the BTA modding discord! https://discord.gg/FTUNJhswBT
-2. You can set your username when launching the client run configuration by setting `--username <username>` in your program arguments.
-3. When launching the server run configuration you may want to remove the `nogui` program argument in order to see the regular server GUI.
-4. In Intellij you can double press shift or press ctrl+N to search class files, change the search from the default `Project Files` to `All Places` you can easily explore the classes for your dependencies and even BTA itself.
-5. In Intellij if ctrl+left-click on a field or method you can quickly get information on when and where that field or method is assign or used.
-6. Ensure IntelliJ is updated to the latest version. This is important because this template uses the latest Gradle version and if your IntelliJ installation is outdated, it may not support the latest version.
-7. In the `examplemod.mixins.json` you'll see `"compatibilityLevel": "JAVA_${java}",` along with an error message from the `Minecraft Development` plugin stating `Cannot resolve compatibility level 'JAVA_${java}'`. You can safely ignore this. The Gradle build system has been set up to grab the Java version from your `gradle.properties` and replace `${java}` with it. So the compiled binary will properly have it as `JAVA_8`.
-
+- Homes are stored per player in `config/betterwithteleportation/users/`; warps are stored server-wide in `config/betterwithteleportation/warps.json`.
+- User files from MelonUtilities can be copied into `config/betterwithteleportation/users/` - the home data format is unchanged. Warps previously lived inside MelonUtilities' `config.json` under `warpData`; move that array into `warps.json` to carry them over.
+- The mod is server-side; clients do not need it installed.

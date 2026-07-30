@@ -7,6 +7,8 @@ import betterwithteleportation.command.CommandTPAccept;
 import betterwithteleportation.command.CommandTPDeny;
 import betterwithteleportation.command.CommandWarp;
 import betterwithteleportation.config.Data;
+import melib.MelibCommands;
+import melib.MelibServer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -26,6 +28,9 @@ public class BetterWithTeleportation implements ModInitializer {
 		LOGGER.info("Better with Teleportation initializing!");
 		Data.Users.reload();
 		Data.Warps.reload();
+		MelibCommands.onServerRegister(BetterWithTeleportation::registerServerCommands);
+		MelibServer.onStarted(BetterWithTeleportation::afterServerStart);
+		MelibServer.onTick(TpaManager::tick);
 		LOGGER.info("Better with Teleportation initialized!");
 	}
 
@@ -36,9 +41,6 @@ public class BetterWithTeleportation implements ModInitializer {
 		CommandManager.registerCommand(new CommandTPDeny());
 		CommandManager.registerCommand(new CommandHome());
 		CommandManager.registerCommand(new CommandWarp());
-	}
-
-	public static void registerClientCommands() {
 	}
 
 	public static void afterServerStart() {

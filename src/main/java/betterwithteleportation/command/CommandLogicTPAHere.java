@@ -1,7 +1,7 @@
 package betterwithteleportation.command;
 
 import betterwithteleportation.TpaManager;
-import betterwithteleportation.util.Feedback;
+import melib.util.Feedback;
 import com.mojang.brigadier.Command;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.entity.player.PlayerServer;

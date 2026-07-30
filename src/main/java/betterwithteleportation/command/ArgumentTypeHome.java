@@ -46,7 +46,7 @@ public class ArgumentTypeHome implements ArgumentType<String> {
 	}
 
 	public Collection<Home> homes(Player sender) {
-		return new ArrayList<>(Data.Users.userDataHashMap.get(sender.uuid).homeData);
+		return new ArrayList<>(Data.Users.getOrCreate(sender.uuid).homeData);
 	}
 
 

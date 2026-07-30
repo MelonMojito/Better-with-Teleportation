@@ -47,7 +47,7 @@ public class ArgumentTypeWarp implements ArgumentType<Warp> {
 	}
 
 	public Collection<Warp> warps() {
-		return new ArrayList<>(Data.Warps.warpData);
+		return new ArrayList<>(Data.Warps.warpData());
 	}
 
 

@@ -2,7 +2,7 @@ package betterwithteleportation.command;
 
 import betterwithteleportation.config.Data;
 import betterwithteleportation.config.Home;
-import betterwithteleportation.util.Feedback;
+import melib.util.Feedback;
 import betterwithteleportation.util.TeleportUtil;
 import com.mojang.brigadier.Command;
 import net.minecraft.core.net.command.TextFormatting;

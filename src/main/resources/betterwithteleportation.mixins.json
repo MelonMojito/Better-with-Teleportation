@@ -5,11 +5,7 @@
   "injectors": {
     "defaultRequire": 1
   },
-  "mixins": [
-    "CommandManagerMixin"
-  ],
+  "mixins": [],
   "client": [],
-  "server": [
-    "MinecraftServerMixin"
-  ]
+  "server": []
 }
